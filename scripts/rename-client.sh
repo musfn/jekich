@@ -20,7 +20,7 @@ BACKUP_ROOT="${BACKUP_ROOT:-/var/backups/wg-rename}"
 MAX_NAME_LEN=15
 
 # ==== Helpers ====
-log() { printf '[rename] %s\n' "$*"; }
+log() { printf '[rename] %s\n' "$*" >&2; }
 err() { printf '[rename][ERROR] %s\n' "$*" >&2; }
 die() { err "$*"; exit 1; }
 
