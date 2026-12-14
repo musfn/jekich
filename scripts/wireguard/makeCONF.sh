@@ -239,7 +239,13 @@ UNUSED_IPV4_HEX="$(decIPv4ToHex "${UNUSED_IPV4_DEC}")"
   echo "PublicKey = $(cat keys/server_pub)"
   echo "PresharedKey = $(cat "keys/${CLIENT_NAME}_psk")"
   echo "Endpoint = ${pivpnHOST}:${pivpnPORT}"
-  echo "AllowedIPs = ${ALLOWED_IPS}"
+# Если есть файл с исключениями РФ, склеиваем его в одну строку
+  if [[ -f "/app/files/ru-lite.wireguard-inverted.txt" ]]; then
+    RU_IPS=$(awk '/^AllowedIPs/ {sub(/^AllowedIPs = /, ""); print}' /app/files/ru-lite.wireguard-inverted.txt | paste -sd, -)
+    echo "AllowedIPs = ${RU_IPS}"
+  else
+    echo "AllowedIPs = ${ALLOWED_IPS}"
+  fi
 
   if [[ -n "${pivpnPERSISTENTKEEPALIVE}" ]]; then
     echo "PersistentKeepalive = ${pivpnPERSISTENTKEEPALIVE}"
