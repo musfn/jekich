@@ -240,8 +240,8 @@ UNUSED_IPV4_HEX="$(decIPv4ToHex "${UNUSED_IPV4_DEC}")"
   echo "PresharedKey = $(cat "keys/${CLIENT_NAME}_psk")"
   echo "Endpoint = ${pivpnHOST}:${pivpnPORT}"
 # Если есть файл с исключениями РФ, склеиваем его в одну строку
-  if [[ -f "/app/files/ru-lite.wireguard-inverted.txt" ]]; then
-    RU_IPS=$(awk '/^AllowedIPs/ {sub(/^AllowedIPs = /, ""); print}' /app/files/ru-lite.wireguard-inverted.txt | paste -sd, -)
+  if [[ -f "/etc/pivpn/wireguard/ru-lite.wireguard-inverted.txt" ]]; then
+    RU_IPS=$(awk '/^AllowedIPs/ {sub(/^AllowedIPs = /, ""); print}' /etc/pivpn/wireguard/ru-lite.wireguard-inverted.txt | paste -sd, -)
     echo "AllowedIPs = ${RU_IPS}"
   else
     echo "AllowedIPs = ${ALLOWED_IPS}"
