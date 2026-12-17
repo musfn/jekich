@@ -57,6 +57,12 @@ removeClient() {
   exit "${?}"
 }
 
+renameClient() {
+  shift
+  ${SUDO} "${scriptdir}/${vpn}/renameCONF.sh" "$@"
+  exit "${?}"
+}
+
 disableClient() {
   shift
   ${SUDO} "${scriptdir}/${vpn}/disableCONF.sh" "$@"
@@ -98,6 +104,7 @@ showHelp() {
   echo -n ":::   -qr, qrcode           Show the qrcode of a client for use "
   echo "with the mobile app"
   echo ":::    -r, remove           Remove a client"
+  echo ":::   -rn, rename           Rename a client"
   echo ":::  -off, off              Disable a client"
   echo ":::   -on, on               Enable a client"
   echo ":::    -h, help             Show this help dialog"
@@ -141,6 +148,9 @@ case "${1}" in
     ;;
   "-r" | "remove")
     removeClient "$@"
+    ;;
+  "-rn" | "rename")
+    renameClient "$@"
     ;;
   "-off" | "off")
     disableClient "$@"
