@@ -44,7 +44,7 @@ die() {
 helpFunc() {
   echo "::: Rename a WireGuard client"
   echo ":::"
-  echo "::: Usage: pivpn wg <-rn|rename> [<old_name> <new_name>]"
+  echo "::: Usage: pivpn <-rn|rename> [<old_name> <new_name>]"
   echo ":::"
   echo "::: Commands:"
   echo ":::  [none]               Interactive mode"
